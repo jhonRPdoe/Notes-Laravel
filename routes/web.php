@@ -1,6 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Route,
+    App\Http\Controllers\MainController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -9,3 +10,5 @@ Route::get('/', function () {
 Route::get('/teste', function () {
     echo 'Hello World Teste';
 });
+
+Route::get('/main', [MainController::class, 'index']);
