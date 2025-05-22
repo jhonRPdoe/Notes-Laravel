@@ -8,5 +8,7 @@
 </head>
 <body>
     <h1>Welcome MainView</h1>
+    <hr>
+    <h3>O valor do ParamUrl é: <?= $parametro ?></h3>
 </body>
 </html>

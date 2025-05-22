@@ -11,4 +11,4 @@ Route::get('/teste', function () {
     echo 'Hello World Teste';
 });
 
-Route::get('/main', [MainController::class, 'index']);
+Route::get('/main/{paramUrl}', [MainController::class, 'index']);
