@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route,
-    App\Http\Controllers\loginController;
+    App\Http\Controllers\ControllerLogin;
 
-Route::get('/login', [loginController::class, 'login']);
-Route::post('/loginSubmit', [loginController::class, 'loginSubmit']);
-Route::get('/logout', [loginController::class, 'logout']);
+Route::get('/login', [ControllerLogin::class, 'login']);
+Route::post('/loginSubmit', [ControllerLogin::class, 'loginSubmit']);
+Route::get('/logout', [ControllerLogin::class, 'logout']);
