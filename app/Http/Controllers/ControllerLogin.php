@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request,
     PDOException;
@@ -29,14 +30,15 @@ class ControllerLogin extends Controller {
         $username = $request->input('text_username');
         $password = $request->input('text_password');
 
-        // teste database
-        try {
-            DB::connection()->getPdo();
-            echo 'Conexão Estabelecida';
-        } catch (PDOException $erro) {
-            echo 'Erro de Conexão: ' . $erro->getMessage();
-        }
-        echo 'Fim';
+        // get all users
+        // $users = User::all()->toArray();
+
+        // get all users User instanciado
+        $oModelUser = new User();
+        $users = $oModelUser->all()->toArray();
+
+        echo '<pre>';
+        print_r($users);
     }
 
     public function logout() {
