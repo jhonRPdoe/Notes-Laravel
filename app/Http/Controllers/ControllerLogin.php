@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request,
+    PDOException;
 
 class ControllerLogin extends Controller {
     
@@ -27,7 +29,14 @@ class ControllerLogin extends Controller {
         $username = $request->input('text_username');
         $password = $request->input('text_password');
 
-        echo 'OK!';
+        // teste database
+        try {
+            DB::connection()->getPdo();
+            echo 'Conexão Estabelecida';
+        } catch (PDOException $erro) {
+            echo 'Erro de Conexão: ' . $erro->getMessage();
+        }
+        echo 'Fim';
     }
 
     public function logout() {
