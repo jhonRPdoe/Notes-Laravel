@@ -30,15 +30,31 @@ class ControllerLogin extends Controller {
         $username = $request->input('text_username');
         $password = $request->input('text_password');
 
-        // get all users
-        // $users = User::all()->toArray();
+        // check if user exists
+        $oUser = User::where('username', $username)->where('deleted_at', NULL)->first();
 
-        // get all users User instanciado
-        $oModelUser = new User();
-        $users = $oModelUser->all()->toArray();
+        if (!$oUser) {
+            return redirect()->back()->withInput()->with('loginError', 'Nome ou senha incorretos.');
+        }
 
-        echo '<pre>';
-        print_r($users);
+        // check if password is correct
+        if (!password_verify($password, $oUser->password)) {
+            return redirect()->back()->withInput()->with('loginError', 'Senha incorreta.');
+        }
+
+        // update last login column
+        $oUser->last_login = date('Y-m-d H:i:s');
+        $oUser->save();
+
+        // login user
+        session([
+            'user' => [
+                'id' => $oUser->id,
+                'username' => $oUser->username
+            ]
+        ]);
+
+        echo 'LOGIN COM SUCESSO!';
     }
 
     public function logout() {
