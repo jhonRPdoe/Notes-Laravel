@@ -14,7 +14,7 @@ class MainController extends Controller {
     public function index() {
         // Carregar as notas
         $userId = session('user.id');
-        $notes = User::find($userId)->notes()->get()->toArray();
+        $notes = User::find($userId)->notes()->whereNull('deleted_at')->get()->toArray();
 
         // Exibe a tela principal
         return view('ViewIndex', ['notes' => $notes]);
@@ -88,6 +88,27 @@ class MainController extends Controller {
 
     public function deleteNote($id) {
         $id = Operations::decryptValue($id);
-        $note = Note::find($id)->get();
+        $note = Note::find($id);
+        return view('ViewDeleteNote', ['note' => $note]);
+    }
+
+    public function submitDeleteNote($idNote) {
+        $idNote = Operations::decryptValue($idNote);
+        $note = Note::find($idNote);
+
+        // Hard delete
+        // $note->delete();
+
+        // Soft delete
+        // $note->deleted_at = date('Y:m:d H:i:s');
+        // $note->save();
+
+        // Soft delete usando a trait SoftDeletes no Model
+        $note->delete();
+
+        // Hard delete usando a trait SoftDeletes no Model
+        // $note->forceDelete();
+
+        return redirect()->route('Menu');
     }
 }

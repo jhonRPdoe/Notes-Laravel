@@ -24,6 +24,7 @@ Route::middleware([CheckIsLogged::class])->group(function(){
     Route::post('/submitEditNote', [MainController::class, 'submitEditNote'])->name('submitEditNote');
     // Excluir da nota
     Route::get('/deleteNote/{id}', [MainController::class, 'deleteNote'])->name('Excluir Nota');
+    Route::get('/submitDeleteNote/{id}', [MainController::class, 'submitDeleteNote'])->name('submitDeleteNote');
 
     Route::get('/logout', [ControllerLogin::class, 'logout'])->name('Logout');
 });
