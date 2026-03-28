@@ -54,7 +54,8 @@ class ControllerLogin extends Controller {
             ]
         ]);
 
-        echo 'LOGIN COM SUCESSO!';
+        // Redireciona para a página principal da aplicação
+        return redirect()->to('/');
     }
 
     public function logout() {
