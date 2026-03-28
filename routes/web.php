@@ -15,6 +15,15 @@ Route::middleware([CheckIsNotLogged::class])->group(function() {
 // Rotas com usuário logado
 Route::middleware([CheckIsLogged::class])->group(function(){
     Route::get('/', [MainController::class, 'index'])->name('Menu');
-    Route::get('/newNote', [MainController::class, 'newNote'])->name('Nova Nota');
+
+    // Inclusão da nota
+    Route::get('/newNote', [MainController::class, 'newNote'])->name('Adicionar Nota');
+    Route::post('/submitNewNote', [MainController::class, 'submitNewNote'])->name('submitNewNote');
+    // Edição da nota
+    Route::get('/editNote/{id}', [MainController::class, 'editNote'])->name('Editar Nota');
+    Route::post('/submitEditNote', [MainController::class, 'submitEditNote'])->name('submitEditNote');
+    // Excluir da nota
+    Route::get('/deleteNote/{id}', [MainController::class, 'deleteNote'])->name('Excluir Nota');
+
     Route::get('/logout', [ControllerLogin::class, 'logout'])->name('Logout');
 });
